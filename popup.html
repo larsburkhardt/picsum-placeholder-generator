@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Picsum Placeholder Generator</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Picsum Placeholder Generator</h1>
+            <p>Generiere zufällige Platzhalterbilder</p>
+        </header>
+
+        <form id="imageForm" class="form">
+            <div class="form-group">
+                <label for="imageType">Bildtyp:</label>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="imageType" value="color" checked>
+                        <span class="radio-custom"></span>
+                        Farbe
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="imageType" value="grayscale">
+                        <span class="radio-custom"></span>
+                        Graustufen
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="width">Breite (px):</label>
+                    <input type="number" id="width" name="width" value="300" min="1" max="5000" required>
+                </div>
+                <div class="form-group">
+                    <label for="height">Höhe (px):</label>
+                    <input type="number" id="height" name="height" value="200" min="1" max="5000" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="count">Anzahl der Bilder:</label>
+                <input type="number" id="count" name="count" value="1" min="1" max="20" required>
+            </div>
+
+            <button type="submit" class="generate-btn">
+                <span class="btn-text">Bilder generieren</span>
+                <span class="btn-loader" style="display: none;">Generiere...</span>
+            </button>
+        </form>
+
+        <div id="downloadSection" class="download-section" style="display: none;">
+            <button id="downloadAllBtn" class="download-all-btn">
+                <span class="download-icon">📦</span>
+                Alle als ZIP herunterladen
+            </button>
+        </div>
+
+        <div id="results" class="results">
+            <!-- Generated images will appear here -->
+        </div>
+
+        <div id="error" class="error" style="display: none;">
+            <!-- Error messages will appear here -->
+        </div>
+        <p class="credits">Mit Spaß und ❤️ erstellt von <a href="https://larsburkhardt.de">Lars Burkhardt</a></p>
+    </div>
+    <script src="jszip.min.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>
+
